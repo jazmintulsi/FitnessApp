@@ -6,12 +6,24 @@ import {
     Settings,
     HeartPulse,
 } from 'lucide-react'
+import { NavLink } from 'react-router-dom'
 
 const navigation = [
-    { label: 'Dashboard', icon: LayoutDashboard, active: true },
-    { label: 'Cycle Tracking', icon: CalendarDays, active: false },
-    { label: 'Workouts', icon: Dumbbell, active: false },
-    { label: 'Progress', icon: Activity, active: false },
+    {
+        label: 'Dashboard',
+        icon: LayoutDashboard,
+        path: '/',
+    },
+    {
+        label: 'Cycle Tracking',
+        icon: CalendarDays,
+        path: '/cycle-tracking',
+    },
+]
+
+const upcomingNavigation = [
+    { label: 'Workouts', icon: Dumbbell },
+    { label: 'Progress', icon: Activity },
 ]
 
 export default function Sidebar() {
@@ -23,7 +35,9 @@ export default function Sidebar() {
                 </div>
                 <div>
                     <h1 className="text-lg font-bold">Flowstate Fitness</h1>
-                    <p className="text-xs text-slate-400">Every phase has its power.</p>
+                    <p className="text-xs text-slate-400">
+                        Every phase has its power.
+                    </p>
                 </div>
             </div>
 
@@ -36,12 +50,30 @@ export default function Sidebar() {
                     const Icon = item.icon
 
                     return (
+                        <NavLink
+                            key={item.path}
+                            to={item.path}
+                            end={item.path === '/'}
+                            className={({ isActive }) =>
+                                `flex shrink-0 items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition-colors ${isActive
+                                    ? 'bg-violet-600 text-white'
+                                    : 'text-slate-400 hover:bg-slate-900 hover:text-white'
+                                }`
+                            }
+                        >
+                            <Icon size={19} />
+                            {item.label}
+                        </NavLink>
+                    )
+                })}
+
+                {upcomingNavigation.map((item) => {
+                    const Icon = item.icon
+
+                    return (
                         <div
                             key={item.label}
-                            className={`flex shrink-0 items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium ${item.active
-                                ? 'bg-violet-600 text-white'
-                                : 'text-slate-400'
-                                }`}
+                            className={`flex shrink-0 items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium`}
                         >
                             <Icon size={19} />
                             {item.label}

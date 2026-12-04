@@ -1,5 +1,5 @@
 
-import { Clock3, Dumbbell } from 'lucide-react'
+import { Clock3 } from 'lucide-react'
 
 interface WorkoutCardProps {
     name: string

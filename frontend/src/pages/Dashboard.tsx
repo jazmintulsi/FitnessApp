@@ -1,6 +1,5 @@
 
 import {
-    Activity,
     ArrowUpRight,
     Dumbbell,
     FaceSlightlySmiling,
@@ -14,8 +13,8 @@ import CyclePhaseCard from '../components/CyclePhaseCard'
 import { useState } from 'react'
 import CheckInSelector from '../components/CheckInSelector'
 
+import { Link } from 'react-router-dom'
 import {
-    weeklyActivity,
     recentWorkouts,
 } from '../data/mockData'
 
@@ -30,7 +29,7 @@ export default function Dashboard() {
 
     return (
         <div className="min-h-screen">
-            <Header />
+            <Header title="Understand your rhythm." subtitle="Fitness built around your body's natural rhythms." />
 
             {/* Activity and phases */}
             <section className="mb-8 grid grid-cols-1 gap-6 xl:grid-cols-2">
@@ -42,10 +41,13 @@ export default function Dashboard() {
                             <h3 className="font-bold text-slate-900"> Your Current Phase</h3>
                         </div>
 
-                        <span className="flex items-center gap-1 text-sm font-medium text-violet-600">
+                        <Link
+                            to="/cycle-tracking"
+                            className="flex items-center gap-1 text-sm font-medium text-violet-600 hover:text-violet-800"
+                        >
                             Cycle details
                             <ArrowUpRight size={16} />
-                        </span>
+                        </Link>
                     </div>
                     <CyclePhaseCard />
                 </div>
